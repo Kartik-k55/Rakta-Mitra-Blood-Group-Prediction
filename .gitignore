@@ -1,0 +1,63 @@
+# Environment variables and secrets (NEVER COMMIT)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+.venv311/
+venv/
+ENV/
+env/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.ipynb_checkpoints/
+
+# Dataset (large training images excluded)
+dataset/
+
+# Local database files and temporary logs
+*.db
+*.sqlite
+*.sqlite3
+blood_group_app.db
+*.log
+err.log
+out.log
+captured_pid_data.xml
+
+# Encrypted biometric storage vault & private user feedback records
+secure_vault/
+encrypted_data/
+feedback_store/images/
+feedback_store/corrections.json
+feedback_store/versions.json

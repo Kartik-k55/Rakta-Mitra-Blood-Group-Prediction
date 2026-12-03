@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Prediction History - Rakta Mitra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .history-container {
+            max-width: 1040px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .history-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            border: 1.5px solid #CBD5E1;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .custom-table th {
+            background: #F8FAFC;
+            color: #475569;
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        .custom-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="sage-theme">
+    <header class="navbar glass">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-fingerprint"></i>
+                <div class="blood-drop-badge"><i class="fa-solid fa-droplet"></i></div>
+            </div>
+            <div class="logo-text">
+                <span class="brand-title">Rakta Mitra</span>
+                <span class="brand-sub">Blood Group Detection</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="/" class="nav-btn" style="text-decoration: none;"><i class="fa-solid fa-house"></i> Scanner &amp; Predictor</a>
+            <a href="/logout" class="nav-btn" style="text-decoration: none; color: #DC2626;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </nav>
+    </header>
+
+    <div class="history-container">
+        <div class="history-card">
+            <div class="history-header">
+                <div>
+                    <h1 style="font-size: 1.5rem; color: #1E293B; margin: 0 0 6px 0;">
+                        <i class="fa-solid fa-clock-rotate-left" style="color: #2E7D32;"></i> Prediction Activity History
+                    </h1>
+                    <p style="margin: 0; color: #64748B; font-size: 0.9rem;">
+                        Logged-in user: <strong>{{ current_user.full_name }}</strong> (<code>{{ current_user.email }}</code>)
+                    </p>
+                </div>
+                <a href="/" class="btn btn-primary" style="text-decoration: none; padding: 10px 18px; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-microscope"></i> New Biometric Scan
+                </a>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Scan Time</th>
+                            <th>Predicted Blood Group</th>
+                            <th>Confidence</th>
+                            <th>Model Architecture</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if history %}
+                            {% for h in history %}
+                            <tr>
+                                <td style="color: #64748B; font-size: 0.85rem;">{{ h.created_at }}</td>
+                                <td><span class="badge-pill" style="font-size: 1.05rem; font-weight: 800; color: #2E7D32;">{{ h.predicted_blood_group }}</span></td>
+                                <td><strong>{{ "%.2f"|format(h.confidence) }}%</strong></td>
+                                <td><code>{{ h.model_used }}</code></td>
+                                <td>{{ h.scanner_source }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 30px; color: #64748B;">
+                                    No predictions recorded yet on this account. Go back to <a href="/" style="color: #2E7D32; font-weight: 600;">Scanner &amp; Predictor</a> to perform your first analysis!
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

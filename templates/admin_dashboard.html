@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - User Management & System Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .admin-dashboard-wrap {
+            max-width: 1280px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .admin-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 20px 24px;
+            border-radius: 14px;
+            border: 1.5px solid #CBD5E1;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .admin-title-group h1 {
+            font-size: 1.6rem;
+            color: #1E293B;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .admin-title-group p {
+            color: #64748B;
+            font-size: 0.9rem;
+        }
+        .admin-badge {
+            background: #FEF3C7;
+            color: #92400E;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .stat-box {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 22px;
+            border: 1.5px solid #CBD5E1;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .stat-icon-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .stat-info .num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1E293B;
+            line-height: 1.1;
+        }
+        .stat-info .lbl {
+            font-size: 0.85rem;
+            color: #64748B;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .table-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            border: 1.5px solid #CBD5E1;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+        .table-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .table-card-header h2 {
+            font-size: 1.25rem;
+            color: #1E293B;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .custom-table th {
+            background: #F8FAFC;
+            color: #475569;
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        .custom-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 0.9rem;
+            color: #334155;
+            vertical-align: middle;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .status-active {
+            background: #DCFCE7;
+            color: #166534;
+        }
+        .status-inactive {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        .btn-toggle {
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .btn-deactivate {
+            background: #FFF1F2;
+            color: #BE123C;
+            border-color: #FECDD3;
+        }
+        .btn-deactivate:hover {
+            background: #FFE4E6;
+        }
+        .btn-activate {
+            background: #F0FDF4;
+            color: #15803D;
+            border-color: #BBF7D0;
+        }
+        .btn-activate:hover {
+            background: #DCFCE7;
+        }
+        .btn-logout {
+            background: #FFF1F2;
+            color: #E11D48;
+            border: 1.5px solid #FECDD3;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-logout:hover {
+            background: #FEE2E2;
+        }
+    </style>
+</head>
+<body class="sage-theme">
+    <header class="navbar glass">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-fingerprint"></i>
+                <div class="blood-drop-badge"><i class="fa-solid fa-droplet"></i></div>
+            </div>
+            <div class="logo-text">
+                <span class="brand-title">Rakta Mitra</span>
+                <span class="brand-sub">Administration &amp; System Control</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="/" class="nav-btn" style="text-decoration: none;"><i class="fa-solid fa-eye"></i> View App</a>
+            <a href="/admin/dashboard" class="nav-btn active" style="text-decoration: none;"><i class="fa-solid fa-users-gear"></i> User Management</a>
+            <a href="/feedback/admin" class="nav-btn" style="text-decoration: none;"><i class="fa-solid fa-brain"></i> Retrain Model</a>
+            <a href="/logout" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+    </header>
+
+    <div class="admin-dashboard-wrap">
+        <div class="admin-top-bar">
+            <div class="admin-title-group">
+                <span class="admin-badge"><i class="fa-solid fa-shield-halved"></i> Authorized Administrator Session</span>
+                <h1>Admin System Dashboard</h1>
+                <p>Logged in as: <strong>{{ current_user.full_name }}</strong> ({{ current_user.email }})</p>
+            </div>
+            <div>
+                <a href="/logout" class="btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div style="padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; background: {{ '#DCFCE7' if category == 'success' else '#FEE2E2' }}; color: {{ '#166534' if category == 'success' else '#991B1B' }}; border: 1px solid {{ '#86EFAC' if category == 'success' else '#FCA5A5' }};">
+                        <i class="fa-solid {{ 'fa-circle-check' if category == 'success' else 'fa-circle-exclamation' }}"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Metric KPI Cards -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-icon-wrap" style="background: rgba(46, 125, 50, 0.12); color: #2E7D32;">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="num">{{ stats.total_users }}</div>
+                    <div class="lbl">Registered Users</div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon-wrap" style="background: rgba(59, 130, 246, 0.12); color: #2563EB;">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="num">{{ stats.active_users }}</div>
+                    <div class="lbl">Active Accounts</div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon-wrap" style="background: rgba(168, 85, 247, 0.12); color: #7E22CE;">
+                    <i class="fa-solid fa-microscope"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="num">{{ stats.total_predictions }}</div>
+                    <div class="lbl">Total Predictions Logged</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registered Users Management Table -->
+        <div class="table-card">
+            <div class="table-card-header">
+                <h2><i class="fa-solid fa-address-book"></i> User Accounts &amp; Access Control</h2>
+                <span style="font-size: 0.88rem; color: #64748B;">Total: {{ users|length }} records</span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Predictions</th>
+                            <th>Created On</th>
+                            <th>Last Login</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td>#{{ u.id }}</td>
+                            <td><strong>{{ u.full_name }}</strong></td>
+                            <td><code>{{ u.email }}</code></td>
+                            <td>
+                                <span style="font-weight: 700; text-transform: uppercase; font-size: 0.78rem; padding: 2px 8px; border-radius: 4px; background: {{ '#FEF3C7' if u.role == 'admin' else '#E0F2FE' }}; color: {{ '#92400E' if u.role == 'admin' else '#0369A1' }};">
+                                    {{ u.role }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if u.is_active %}
+                                    <span class="status-pill status-active"><i class="fa-solid fa-circle-check"></i> Active</span>
+                                {% else %}
+                                    <span class="status-pill status-inactive"><i class="fa-solid fa-circle-xmark"></i> Deactivated</span>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ u.prediction_count or 0 }}</strong></td>
+                            <td style="color: #64748B; font-size: 0.82rem;">{{ u.created_at }}</td>
+                            <td style="color: #64748B; font-size: 0.82rem;">{{ u.last_login or 'Never' }}</td>
+                            <td>
+                                {% if u.id != current_user.id and u.role != 'admin' %}
+                                    <form method="POST" action="/admin/users/{{ u.id }}/toggle" style="display: inline;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        {% if u.is_active %}
+                                            <button type="submit" class="btn-toggle btn-deactivate" onclick="return confirm('Deactivate this user account?');">
+                                                <i class="fa-solid fa-ban"></i> Deactivate
+                                            </button>
+                                        {% else %}
+                                            <button type="submit" class="btn-toggle btn-activate">
+                                                <i class="fa-solid fa-check"></i> Activate
+                                            </button>
+                                        {% endif %}
+                                    </form>
+                                {% else %}
+                                    <span style="font-size: 0.8rem; color: #94A3B8; font-style: italic;">Protected</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Prediction Activity History -->
+        <div class="table-card">
+            <div class="table-card-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> System Biometric Prediction Activity Log</h2>
+                <span style="font-size: 0.88rem; color: #64748B;">Recent {{ history|length }} entries</span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>User</th>
+                            <th>Predicted Group</th>
+                            <th>Confidence</th>
+                            <th>Model Architecture</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if history %}
+                            {% for h in history %}
+                            <tr>
+                                <td style="color: #64748B; font-size: 0.82rem;">{{ h.created_at }}</td>
+                                <td>{{ h.full_name or 'Anonymous' }} <small style="color: #94A3B8;">({{ h.email or 'N/A' }})</small></td>
+                                <td><span class="badge-pill" style="font-size: 0.95rem; font-weight: 800;">{{ h.predicted_blood_group }}</span></td>
+                                <td><strong>{{ "%.2f"|format(h.confidence) }}%</strong></td>
+                                <td><code>{{ h.model_used }}</code></td>
+                                <td>{{ h.scanner_source }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 25px; color: #64748B;">No prediction records logged yet. Predictions made by users will appear here automatically.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

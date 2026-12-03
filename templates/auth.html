@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or "Authentication" }} - Rakta Mitra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .auth-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 35px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1.5px solid #CBD5E1;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .auth-header .logo-badge {
+            width: 64px;
+            height: 64px;
+            background: rgba(46, 125, 50, 0.12);
+            color: #2E7D32;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+        .auth-header h2 {
+            font-size: 1.6rem;
+            color: #1E293B;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .auth-header p {
+            color: #64748B;
+            font-size: 0.92rem;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .input-wrap {
+            position: relative;
+        }
+        .input-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+        }
+        .input-wrap input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #1E293B;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+        }
+        .input-wrap input:focus {
+            outline: none;
+            border-color: #2E7D32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+        }
+        .btn-auth-submit {
+            width: 100%;
+            background: #2E7D32;
+            color: #FFFFFF;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 10px;
+        }
+        .btn-auth-submit:hover {
+            background: #256628;
+        }
+        .btn-auth-submit:active {
+            transform: scale(0.99);
+        }
+        .auth-footer {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 0.88rem;
+            color: #64748B;
+        }
+        .auth-footer a {
+            color: #2E7D32;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        .alert-box {
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .alert-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+        }
+        .alert-success {
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #86EFAC;
+        }
+        .admin-tag {
+            display: inline-block;
+            background: #FEF3C7;
+            color: #92400E;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="sage-theme">
+    <!-- Navbar -->
+    <header class="navbar glass">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-fingerprint"></i>
+                <div class="blood-drop-badge"><i class="fa-solid fa-droplet"></i></div>
+            </div>
+            <div class="logo-text">
+                <span class="brand-title">Rakta Mitra</span>
+                <span class="brand-sub">Blood Group Detection</span>
+            </div>
+        </div>
+        <nav class="nav-links">
+            <a href="/" class="nav-btn" style="text-decoration: none;"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="/login" class="nav-btn {{ 'active' if auth_mode == 'login' else '' }}" style="text-decoration: none;"><i class="fa-solid fa-right-to-bracket"></i> User Login</a>
+            <a href="/register" class="nav-btn {{ 'active' if auth_mode == 'register' else '' }}" style="text-decoration: none;"><i class="fa-solid fa-user-plus"></i> Register</a>
+            <a href="/admin/login" class="nav-btn {{ 'active' if auth_mode == 'admin_login' else '' }}" style="text-decoration: none;"><i class="fa-solid fa-shield-halved"></i> Admin Login</a>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo-badge">
+                    <i class="fa-solid {{ 'fa-shield-halved' if auth_mode == 'admin_login' else ('fa-user-plus' if auth_mode == 'register' else 'fa-user-lock') }}"></i>
+                </div>
+                {% if auth_mode == 'admin_login' %}
+                    <span class="admin-tag"><i class="fa-solid fa-lock"></i> Restricted Access</span>
+                    <h2>Admin Portal Login</h2>
+                    <p>Enter authorized administrative credentials to access system management.</p>
+                {% elif auth_mode == 'register' %}
+                    <h2>Create an Account</h2>
+                    <p>Register to run biometric blood group analyses and save predictions.</p>
+                {% else %}
+                    <h2>User Sign In</h2>
+                    <p>Welcome back! Sign in to access your biometric prediction workspace.</p>
+                {% endif %}
+            </div>
+
+            <!-- Flash alerts -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert-box alert-{{ 'error' if category == 'error' else 'success' }}">
+                            <i class="fa-solid {{ 'fa-circle-exclamation' if category == 'error' else 'fa-circle-check' }}"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ action_url }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                {% if auth_mode == 'register' %}
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="full_name" name="full_name" placeholder="John Doe" required autofocus value="{{ request.form.get('full_name', '') }}">
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="name@domain.com" required {{ 'autofocus' if auth_mode != 'register' else '' }} value="{{ request.form.get('email', '') }}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                {% if auth_mode == 'register' %}
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock-check"></i>
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                {% endif %}
+
+                <button type="submit" class="btn-auth-submit">
+                    <i class="fa-solid {{ 'fa-arrow-right-to-bracket' if auth_mode != 'register' else 'fa-user-check' }}"></i>
+                    {{ 'Sign In as Admin' if auth_mode == 'admin_login' else ('Create Account' if auth_mode == 'register' else 'Sign In') }}
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                {% if auth_mode == 'register' %}
+                    Already have an account? <a href="/login">Sign In</a> &bull; <a href="/admin/login">Admin Login</a>
+                {% elif auth_mode == 'admin_login' %}
+                    Not an administrator? <a href="/login">User Login</a> &bull; <a href="/register">Register</a>
+                {% else %}
+                    Don't have an account? <a href="/register">Register here</a> &bull; <a href="/admin/login">Admin Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
