@@ -1622,7 +1622,7 @@ def admin_toggle_user(user_id):
         
     res = database.toggle_user_active_status(user_id, session['user_id'])
     if res['success']:
-        flash(f"User account #{{user_id}} status updated to {'Active' if res['is_active'] else 'Deactivated'}.", 'success')
+        flash(f"User account #{user_id} status updated to {'Active' if res['is_active'] else 'Deactivated'}.", 'success')
     else:
         flash(res['error'], 'error')
     return redirect(url_for('admin_dashboard_view'))
