@@ -1,0 +1,34 @@
+# Exclude local environments, datasets, logs, and non-runtime training assets from Vercel bundle
+.git/
+.venv/
+.venv311/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*.db
+*.sqlite
+*.log
+captured_pid_data.xml
+dataset/
+secure_vault/
+secugen_setup/
+graphs/
+performance metrix/
+code/Alexnet/
+code/Lenet/
+code/Resnet34/
+code/Vgg16/
+code/svm/
+feedback_store/images/
+feedback_store/models/
+models/results/model_blood_group_detection_svm.pkl
+test/test.ipynb
+test/model_blood_group_detection_vgg16_svm.pkl
+test_*.py
+audit_*.py
+train.py
+data_splitter.py
+process_dataset.py
+run_comprehensive_audit_and_eval.py
